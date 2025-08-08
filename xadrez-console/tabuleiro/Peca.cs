@@ -1,6 +1,6 @@
 ﻿namespace tabuleiro
 {
-    class Peca 
+    abstract class Peca 
     {
         public Posicao Posicao { get; set; }
         public Cor Cor { get; protected set; }
@@ -19,5 +19,13 @@
         {
             QtdeMovimentos++;
         }
+
+        public virtual bool PodeMover(Posicao pos)
+        {
+            Peca p = Tab.Peca(pos);
+            return p == null || p.Cor != Cor;
+        }
+
+        public abstract bool[,] MovimentosPossiveis();
     }
 }
