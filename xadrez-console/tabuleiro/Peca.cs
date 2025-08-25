@@ -20,6 +20,11 @@
             QtdeMovimentos++;
         }
 
+        public void DecrementarQteMovimentos()
+        {
+            QtdeMovimentos--;
+        }
+
         public virtual bool PodeMover(Posicao pos)
         {
             Peca p = Tab.Peca(pos);
