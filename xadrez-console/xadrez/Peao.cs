@@ -29,25 +29,30 @@ namespace xadrez
 
             if (Cor == Cor.Branca)
             {
-                pos.DefinirValores(pos.Linha - 1, pos.Coluna);
+                // 1 casa para frente
+                pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
                 if (Tab.PosicaoValida(pos) && Livre(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
 
-                pos.DefinirValores(pos.Linha - 2, pos.Coluna);
-                if (Tab.PosicaoValida(pos) && Livre(pos) && QtdeMovimentos == 0)
+                // 2 casas para frente (primeiro movimento)
+                pos.DefinirValores(Posicao.Linha - 2, Posicao.Coluna);
+                Posicao p2 = new Posicao(Posicao.Linha - 1, Posicao.Coluna);
+                if (Tab.PosicaoValida(pos) && Livre(pos) && Livre(p2) && QtdeMovimentos == 0)
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
 
-                pos.DefinirValores(pos.Linha - 1, pos.Coluna - 1);
+                // captura diagonal esquerda
+                pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
 
-                pos.DefinirValores(pos.Linha - 1, pos.Coluna + 1);
+                // captura diagonal direita
+                pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
@@ -55,31 +60,36 @@ namespace xadrez
             }
             else
             {
-                pos.DefinirValores(pos.Linha + 1, pos.Coluna);
+                // 1 casa para frente
+                pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
                 if (Tab.PosicaoValida(pos) && Livre(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
 
-                pos.DefinirValores(pos.Linha + 2, pos.Coluna);
-                if (Tab.PosicaoValida(pos) && Livre(pos) && QtdeMovimentos == 0)
+                // 2 casas para frente (primeiro movimento)
+                pos.DefinirValores(Posicao.Linha + 2, Posicao.Coluna);
+                Posicao p2 = new Posicao(Posicao.Linha + 1, Posicao.Coluna);
+                if (Tab.PosicaoValida(pos) && Livre(pos) && Livre(p2) && QtdeMovimentos == 0)
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
 
-
-                pos.DefinirValores(pos.Linha + 1, pos.Coluna - 1);
+                // captura diagonal esquerda
+                pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
 
-                pos.DefinirValores(pos.Linha + 1, pos.Coluna + 1);
+                // captura diagonal direita
+                pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
             }
+
             return mat;
         }
     }
